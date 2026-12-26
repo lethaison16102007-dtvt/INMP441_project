@@ -35,17 +35,13 @@ Mỗi khung tin dài **2060 byte** (mỗi `64 ms`, tương ứng `1024` mẫu PC
 - [record_keys.py](record_keys.py): Script thu và ghép dataset âm thanh phím bấm (`a`, `k`, `l`, `s`, `space`) vào `key_dataset/`.
 - [pytest_inmp441_project.py](pytest_inmp441_project.py): Script test tự động theo mẫu ESP-IDF.
 
-Các file **không** đưa lên Git (theo `.gitignore`): báo cáo Word (`*.doc`, `*.docx`), `xem_noi_dung_stream.txt`, thư mục `build/`, file `*.bin`, `sdkconfig`, `sdkconfig.old`, `__pycache__/`.
-
 ## 4. Build & nạp firmware (ESP-IDF v6.1.1)
-
-### Cách A: Tự build từ mã nguồn
 
 1. Mở môi trường ESP-IDF (`v6.1.1`) và chọn chip:
    ```powershell
    idf.py set-target esp32s3
    ```
-2. **Bắt buộc cấu hình `idf.py menuconfig`** (do `sdkconfig` không nằm trong repo) để log text không làm hỏng gói tin nhị phân trên UART0:
+2. **Cấu hình `idf.py menuconfig`** để log text không làm hỏng gói tin nhị phân trên UART0:
    - `Serial flasher config` → `Flash size` → **`16 MB`** (`CONFIG_ESPTOOLPY_FLASHSIZE="16MB"`).
    - `Component config` → `ESP System Settings` → `Channel for console output` → **`None`** (`CONFIG_ESP_CONSOLE_NONE=y`, `CONFIG_ESP_CONSOLE_UART_NUM=-1`).
    - `Bootloader config` → `Bootloader log verbosity` → **`No output`** (`CONFIG_BOOTLOADER_LOG_LEVEL=0`).
@@ -55,31 +51,15 @@ Các file **không** đưa lên Git (theo `.gitignore`): báo cáo Word (`*.doc`
    idf.py build
    idf.py -p COM8 flash
    ```
-4. Tạo 1 file firmware gộp để chia sẻ (nếu cần):
-   ```powershell
-   idf.py merge-bin -o merged-firmware.bin
-   ```
-   File xuất ra nằm tại `build/merged-firmware.bin`.
-
-### Cách B: Nạp trực tiếp file firmware đã build sẵn (không cần cài ESP-IDF)
-
-Nếu nhận file `merged-firmware.bin` (ví dụ đính kèm ở mục **Releases** trên GitHub):
-```powershell
-python -m esptool --chip esp32s3 -p COM8 -b 460800 write-flash 0x0 merged-firmware.bin
-```
-Hoặc nạp riêng 3 file từ `build/`:
-- `0x0`: `bootloader/bootloader.bin`
-- `0x8000`: `partition_table/partition-table.bin`
-- `0x10000`: `inmp441_project.bin`
 
 ## 5. Sử dụng script thu dữ liệu trên PC
 
 ### Yêu cầu trước khi chạy
-1. Cài `pyserial`:
-   ```powershell
-   pip install pyserial
-   ```
-2. **File `protocol.py` (nằm ngoài repo):** cả `pc_pcm_receiver.py` và `record_keys.py` đều import `protocol` từ `D:\protocol.py` (`PacketParser`, `build_packet`, `MAGIC = 0xAA55`, header `<HHIH`, `CRC-16/CCITT`). Người nhận cần đặt file `protocol.py` tại `D:\protocol.py` (hoặc chỉnh biến `PROTOCOL_DIR` trong đầu hai script cho đúng thư mục chứa `protocol.py`).
+- Cài `pyserial`:
+  ```powershell
+  pip install pyserial
+  ```
+- Có module `protocol.py` (`PacketParser`, `build_packet`, `MAGIC = 0xAA55`, header `<HHIH`, `CRC-16/CCITT`).
 
 ### Nhận luồng & kiểm tra packet loss (`pc_pcm_receiver.py`)
 ```powershell
@@ -105,4 +85,3 @@ python record_keys.py --key space --port COM8 --baud 921600 --duration 6
 # Ghép 5 phím thành all_keys_stream.bin / all_keys.pcm / all_keys.wav / manifest
 python record_keys.py --merge
 ```
-*(Nếu dùng trên thư mục khác `D:\ESP\inmp441_project\key_dataset`, truyền thêm `--out-dir <duong-dan>`.)*
