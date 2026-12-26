@@ -30,7 +30,6 @@ Mỗi khung tin dài **2060 byte** (mỗi `64 ms`, tương ứng `1024` mẫu PC
 
 - [CMakeLists.txt](CMakeLists.txt): Cấu hình project `inmp441_project`.
 - [main/inmp441_project_main.c](main/inmp441_project_main.c): Firmware ESP32-S3 (I2S DMA + FreeRTOS queue + UART0 binary tx).
-- [main/key_audio.h](main/key_audio.h): Header dữ liệu âm thanh đi kèm trong `main/`.
 - [pc_pcm_receiver.py](pc_pcm_receiver.py): Script PC nhận luồng UART, đo packet loss/CRC, xuất `.bin`, `.pcm`, `.wav`, `.csv`.
 - [record_keys.py](record_keys.py): Script thu và ghép dataset âm thanh phím bấm (`a`, `k`, `l`, `s`, `space`) vào `key_dataset/`.
 - [pytest_inmp441_project.py](pytest_inmp441_project.py): Script test tự động theo mẫu ESP-IDF.
