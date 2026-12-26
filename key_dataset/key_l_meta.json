@@ -1,0 +1,19 @@
+{
+  "key": "l",
+  "raw_bytes": 258048,
+  "packets_rx": 125,
+  "seq_start": 1848,
+  "seq_end": 1972,
+  "lost": 0,
+  "loss_rate_pct": 0.0,
+  "bad_crc": 0,
+  "dropped_bytes": 396,
+  "min_dt_us": 64000,
+  "max_dt_us": 64000,
+  "samples": 128000,
+  "duration_s": 8.0,
+  "min_sample": -717,
+  "max_sample": 764,
+  "peak": 764,
+  "rms_ac": 52.81
+}
